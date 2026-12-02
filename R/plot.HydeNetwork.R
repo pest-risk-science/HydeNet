@@ -109,6 +109,9 @@ plot.HydeNetwork <- function(x,
                              removeDeterm = FALSE,
                              useHydeDefaults = TRUE)
 {
+  if (!requireNamespace("DiagrammeR", quietly = TRUE))
+    stop("Plotting a HydeNetwork requires the DiagrammeR package: install.packages('DiagrammeR')")
+
   if (removeDeterm) x <- plot_nondeterm_only(x)
   
   node_df <- 
